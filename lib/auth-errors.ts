@@ -42,6 +42,8 @@ export const DEFAULT_PASSWORD_UPDATE_ERROR =
   "비밀번호 변경에 실패했습니다. 잠시 후 다시 시도해주세요.";
 export const DEFAULT_SIGNUP_ERROR = "회원가입에 실패했습니다. 잠시 후 다시 시도해주세요.";
 export const DEFAULT_LOGIN_ERROR = "로그인에 실패했습니다. 잠시 후 다시 시도해주세요.";
+export const DEFAULT_KAKAO_LOGIN_ERROR =
+  "카카오 로그인을 시작하지 못했습니다. 잠시 후 다시 시도해주세요.";
 
 function toMessage(error: AuthError, messages: Record<string, string>, fallback: string) {
   if (isAuthRetryableFetchError(error)) {

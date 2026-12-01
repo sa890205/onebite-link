@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import AuthShell from "@/components/auth/AuthShell";
 import LoginForm from "@/components/auth/LoginForm";
@@ -10,7 +11,10 @@ export default function LoginPage() {
       footerHref="/signup"
       footerLinkLabel="회원가입"
     >
-      <LoginForm />
+      {/* 폼이 쿼리 문자열을 읽으므로 Suspense가 필요하다 */}
+      <Suspense>
+        <LoginForm />
+      </Suspense>
       <p className="mt-4 text-center text-sm">
         <Link href="/forgot-password" className="link-hover text-[var(--accent-text)]">
           비밀번호를 잊으셨나요?

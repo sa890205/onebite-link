@@ -1,12 +1,15 @@
 "use client";
 
 import { useCallback, useLayoutEffect, useRef, useState, type FormEvent } from "react";
+import { useSearchParams } from "next/navigation";
 import Toast from "@/components/ui/Toast";
 import { DEFAULT_LOGIN_ERROR, toLoginErrorMessage } from "@/lib/auth-errors";
 import { createClient } from "@/utils/supabase/client";
 import AuthInput from "./AuthInput";
+import KakaoLoginButton from "./KakaoLoginButton";
 
 export default function LoginForm() {
+  const oauthFailed = useSearchParams().get("error") === "oauth_failed";
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -58,6 +61,11 @@ export default function LoginForm() {
   return (
     // 브라우저 기본 검사 말풍선 대신 한국어 토스트로 안내하기 위해 noValidate를 사용한다
     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
+      {oauthFailed && (
+        <p role="alert" className="text-sm text-[var(--error)]">
+          카카오 로그인이 취소되었거나 실패했습니다. 다시 시도해주세요.
+        </p>
+      )}
       <AuthInput
         id="email"
         label="이메일"
@@ -85,6 +93,7 @@ export default function LoginForm() {
       >
         {loading ? "로그인 중..." : "로그인"}
       </button>
+      <KakaoLoginButton disabled={loading} onError={showError} />
       {toast && <Toast key={toast.id} message={toast.message} onClose={closeToast} />}
     </form>
   );
