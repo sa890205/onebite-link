@@ -1,14 +1,12 @@
 "use client";
 
 import { useCallback, useLayoutEffect, useRef, useState, type FormEvent } from "react";
-import { useRouter } from "next/navigation";
 import Toast from "@/components/ui/Toast";
 import { DEFAULT_LOGIN_ERROR, toLoginErrorMessage } from "@/lib/auth-errors";
 import { createClient } from "@/utils/supabase/client";
 import AuthInput from "./AuthInput";
 
 export default function LoginForm() {
-  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -16,7 +14,6 @@ export default function LoginForm() {
   const [toast, setToast] = useState<{ id: number; message: string } | null>(null);
   // state가 화면에 반영되기 전의 연속 제출까지 막기 위한 플래그
   const submittingRef = useRef(false);
-  const succeededRef = useRef(false);
 
   const filled = email.trim() !== "" && password !== "";
 
@@ -26,18 +23,9 @@ export default function LoginForm() {
     setToast((prev) => ({ id: (prev?.id ?? 0) + 1, message }));
   }
 
-  // Cache Components는 페이지를 이동해도 상태를 보존하므로, 벗어날 때 토스트를 지우고
-  // 로그인에 성공했다면 입력값도 초기화한다
+  // Cache Components는 페이지를 이동해도 상태를 보존하므로, 벗어날 때 토스트를 지운다
   useLayoutEffect(() => {
-    return () => {
-      setToast(null);
-      if (!succeededRef.current) return;
-      succeededRef.current = false;
-      submittingRef.current = false;
-      setEmail("");
-      setPassword("");
-      setLoading(false);
-    };
+    return () => setToast(null);
   }, []);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -55,9 +43,9 @@ export default function LoginForm() {
       if (error) {
         showError(toLoginErrorMessage(error));
       } else {
+        // 로그인 전에 불러온 폴더·링크와 라우터 캐시를 버리도록 전체 페이지를 새로 불러온다
         // 이동이 끝날 때까지 버튼은 비활성 상태로 둔다
-        succeededRef.current = true;
-        router.replace("/");
+        window.location.replace("/");
         return;
       }
     } catch {
