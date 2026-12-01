@@ -2,6 +2,7 @@
 
 import { useFolders } from "@/components/folders/FolderProvider";
 import FolderList from "./FolderList";
+import LogoutButton from "./LogoutButton";
 import SidebarItem from "./SidebarItem";
 
 type Props = {
@@ -17,9 +18,10 @@ export default function Sidebar({ allActive = false, activeFolderId }: Props) {
   }));
 
   return (
-    <aside className="hidden w-60 shrink-0 flex-col gap-6 border-r border-[var(--border)] p-4 md:flex">
+    <aside className="sticky top-12 hidden h-[calc(100vh-3rem)] w-60 shrink-0 flex-col self-start overflow-y-auto gap-6 border-r border-[var(--border)] p-4 md:flex">
       <SidebarItem href="/" label="All" count={links.length} active={allActive} />
       <FolderList folders={foldersWithCount} activeFolderId={activeFolderId} />
+      <LogoutButton />
     </aside>
   );
 }
