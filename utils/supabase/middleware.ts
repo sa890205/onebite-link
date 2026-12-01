@@ -29,8 +29,16 @@ export const updateSession = async (request: NextRequest) => {
   // 세션 토큰 갱신 (createServerClient와 getClaims 사이에 다른 로직을 넣지 마세요)
   const { data } = await supabase.auth.getClaims();
 
-  if (!data?.claims && isProtectedPath(request.nextUrl.pathname)) {
-    const redirectResponse = NextResponse.redirect(new URL("/login", request.url));
+  const { pathname } = request.nextUrl;
+  // 비밀번호 재설정은 리셋 링크로 만들어진 세션이 있어야 하므로, 없으면 링크 발송 페이지로 보낸다
+  const redirectPath = isProtectedPath(pathname)
+    ? "/login"
+    : pathname === "/reset-password"
+      ? "/forgot-password"
+      : null;
+
+  if (!data?.claims && redirectPath) {
+    const redirectResponse = NextResponse.redirect(new URL(redirectPath, request.url));
     // 갱신되거나 삭제된 세션 쿠키가 유실되지 않도록 리다이렉트 응답에도 옮긴다
     supabaseResponse.cookies
       .getAll()

@@ -5,7 +5,7 @@ type Props = {
   title: string;
   children: ReactNode;
   footerText: string;
-  footerHref: "/login" | "/signup";
+  footerHref: "/" | "/login" | "/signup";
   footerLinkLabel: string;
 };
 
