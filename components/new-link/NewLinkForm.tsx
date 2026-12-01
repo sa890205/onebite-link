@@ -50,9 +50,17 @@ export default function NewLinkForm() {
     setError("");
     try {
       const res = await fetch(`/api/og?url=${encodeURIComponent(url)}`);
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error ?? "링크 정보를 가져오지 못했습니다.");
-      const og = data as OgInfo;
+      let og: OgInfo;
+      if (res.status === 502) {
+        // 대상 사이트가 정보 조회를 거부했거나 응답이 없는 경우: 주소만으로 저장한다
+        // (502는 API가 주소 검증을 마친 뒤에만 나오므로 url은 올바른 http(s) 주소다)
+        const target = new URL(url);
+        og = { title: target.hostname.replace(/^www\./, ""), description: "", image: "", url: target.href };
+      } else {
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error ?? "링크 정보를 가져오지 못했습니다.");
+        og = data as OgInfo;
+      }
 
       await addLink({
         title: og.title,

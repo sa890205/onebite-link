@@ -25,7 +25,7 @@ export default function LinkCard({ link }: { link: LinkItem }) {
         </div>
       )}
       <h3 className="line-clamp-1 font-semibold text-[var(--text)]">{link.title}</h3>
-      <p className="line-clamp-2 text-sm leading-[1.4] text-[var(--text-sub)]">{link.description}</p>
+      <p className="line-clamp-2 text-sm leading-[1.4] text-[var(--text-sub)]">{link.description || "설명이 없습니다."}</p>
       <div className="mt-auto flex items-center justify-between pt-1 text-[13px] text-[var(--text-sub)]">
         <span>{host}</span>
         <time dateTime={link.createdAt}>{link.createdAt}</time>

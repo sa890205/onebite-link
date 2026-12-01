@@ -1,6 +1,13 @@
 "use client";
 
-import { createContext, useCallback, useContext, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from "react";
 import { usePathname, useRouter } from "next/navigation";
 import type { Folder, LinkItem, NewLink } from "@/lib/types";
 import { LINK_COLUMNS, toLinkItem } from "@/lib/links";
@@ -30,16 +37,29 @@ export function useFolders() {
 }
 
 export default function FolderProvider({
+  userId,
   initialFolders,
   initialLinks,
   children,
 }: {
+  // 이 데이터를 불러온 사용자(로그인하지 않았다면 null)
+  userId: string | null;
   initialFolders: Folder[];
   initialLinks: LinkItem[];
   children: ReactNode;
 }) {
   const router = useRouter();
   const pathname = usePathname();
+
+  // 이 브라우저(다른 탭 포함)에서 계정이 바뀌면 서버에서 데이터를 처음부터 다시 불러온다
+  useEffect(() => {
+    const {
+      data: { subscription },
+    } = createClient().auth.onAuthStateChange((_event, session) => {
+      if ((session?.user.id ?? null) !== userId) router.refresh();
+    });
+    return () => subscription.unsubscribe();
+  }, [userId, router]);
   const [folders, setFolders] = useState<Folder[]>(initialFolders);
   const [links, setLinks] = useState<LinkItem[]>(initialLinks);
   const addLink = useCallback(async (link: NewLink) => {
