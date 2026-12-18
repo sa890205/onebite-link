@@ -1,5 +1,8 @@
 import AuthShell from "@/components/auth/AuthShell";
 import SignupForm from "@/components/auth/SignupForm";
+import { createMetadata } from "@/lib/metadata";
+
+export const metadata = createMetadata("회원가입", "한입 링크에 가입하고 링크를 모아보세요.");
 
 export default function SignupPage() {
   return (

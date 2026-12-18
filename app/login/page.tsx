@@ -2,6 +2,9 @@ import { Suspense } from "react";
 import Link from "next/link";
 import AuthShell from "@/components/auth/AuthShell";
 import LoginForm from "@/components/auth/LoginForm";
+import { createMetadata } from "@/lib/metadata";
+
+export const metadata = createMetadata("로그인", "한입 링크에 로그인하세요.");
 
 export default function LoginPage() {
   return (

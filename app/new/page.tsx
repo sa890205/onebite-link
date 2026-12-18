@@ -1,5 +1,8 @@
 import AppShell from "@/components/layout/AppShell";
 import NewLinkForm from "@/components/new-link/NewLinkForm";
+import { createMetadata } from "@/lib/metadata";
+
+export const metadata = createMetadata("새 링크", "새 링크를 저장하세요.");
 
 export default function NewLinkPage() {
   return (

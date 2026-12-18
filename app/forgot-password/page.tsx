@@ -1,6 +1,9 @@
 import { Suspense } from "react";
 import AuthShell from "@/components/auth/AuthShell";
 import ForgotPasswordForm from "@/components/auth/ForgotPasswordForm";
+import { createMetadata } from "@/lib/metadata";
+
+export const metadata = createMetadata("비밀번호 찾기", "비밀번호 재설정 메일을 받아보세요.");
 
 export default function ForgotPasswordPage() {
   return (
