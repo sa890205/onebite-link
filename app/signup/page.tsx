@@ -1,3 +1,4 @@
+import Link from "next/link";
 import AuthShell from "@/components/auth/AuthShell";
 import SignupForm from "@/components/auth/SignupForm";
 import { createMetadata } from "@/lib/metadata";
@@ -13,6 +14,13 @@ export default function SignupPage() {
       footerLinkLabel="로그인"
     >
       <SignupForm />
+      <p className="mt-4 text-center text-xs text-[var(--text-sub)]">
+        가입하면{" "}
+        <Link href="/privacy" className="link-hover underline">
+          개인정보 처리방침
+        </Link>
+        에 따라 개인정보가 처리됩니다.
+      </p>
     </AuthShell>
   );
 }

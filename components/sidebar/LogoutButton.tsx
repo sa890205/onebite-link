@@ -36,7 +36,7 @@ export default function LogoutButton() {
         type="button"
         onClick={handleClick}
         disabled={loading}
-        className="item-hover mt-auto rounded-md px-3 py-2 text-left text-sm text-[var(--text-sub)] disabled:cursor-not-allowed disabled:opacity-40"
+        className="item-hover rounded-md px-3 py-2 text-left text-sm text-[var(--text-sub)] disabled:cursor-not-allowed disabled:opacity-40"
       >
         {loading ? "로그아웃 중..." : "로그아웃"}
       </button>

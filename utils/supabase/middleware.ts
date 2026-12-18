@@ -5,6 +5,7 @@ const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 
 // 로그인한 사용자만 접근할 수 있는 페이지: 인덱스, 폴더별, 새 링크
+// 여기에 없는 경로(로그인, 회원가입, /privacy 등)는 인증 없이 접근할 수 있다
 const isProtectedPath = (pathname: string) =>
   pathname === "/" || pathname === "/new" || pathname.startsWith("/folder/");
 
