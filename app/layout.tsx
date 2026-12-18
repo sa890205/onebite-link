@@ -4,8 +4,15 @@ import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/metadata";
 import { Suspense } from "react";
 import FolderLoader from "@/components/folders/FolderLoader";
 
+// OG 이미지 등 상대 경로가 절대 URL로 바뀌는 기준. 배포 환경에서는 실제 도메인이어야 한다.
+function getSiteUrl() {
+  if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL;
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  return "http://localhost:3000";
+}
+
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(getSiteUrl()),
   title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
   // app/favicon.ico는 파일 규칙으로 자동 적용된다.
