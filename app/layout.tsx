@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import "./globals.css";
 import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/metadata";
 import { Suspense } from "react";
@@ -35,6 +36,16 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ko" className="h-full antialiased">
+      <head>
+        {/* Microsoft Clarity: beforeInteractive 스크립트는 항상 <head>에 삽입된다 */}
+        <Script id="ms-clarity" strategy="beforeInteractive">
+          {`(function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+          })(window, document, "clarity", "script", "zv2wobj27l");`}
+        </Script>
+      </head>
       <body className="flex min-h-full flex-col">
         <Suspense fallback={<p className="p-4 text-sm text-[var(--text-sub)]">불러오는 중...</p>}>
           <FolderLoader>{children}</FolderLoader>

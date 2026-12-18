@@ -1,5 +1,9 @@
-개인정보 처리방침 페이지를 만들어줘
+MS Clarity를 설치하기 위해 아래의 코드를 <head> 요소 안에 넣어줘
 
-- 이 페이지로 향하는 링크를 좌측 사이드바 컴포넌트의 로그아웃 버튼 아래에 회색으로 추가해
-- 이 링크를 회원가입 페이지에 추가해
-- 이 페이지는 인증되지 않은 사용자도 접근할 수 있도록 설정해줘
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zv2wobj27l");
+</script>
